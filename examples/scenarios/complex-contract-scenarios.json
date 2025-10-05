@@ -1,0 +1,68 @@
+[
+  {
+    "name": "User Registration Flow",
+    "description": "Test complete user registration and management flow",
+    "calls": [
+      {
+        "function": "registerUser",
+        "args": ["Alice", 1000],
+        "description": "Register user Alice with 1000 balance"
+      },
+      {
+        "function": "getUserInfo",
+        "args": ["0x0000000000000000000000000000000000000000"],
+        "description": "Get user info for Alice"
+      },
+      {
+        "function": "updateBalance",
+        "args": [1500],
+        "description": "Update Alice's balance to 1500"
+      },
+      {
+        "function": "getTotalStats",
+        "args": [],
+        "description": "Get total statistics"
+      }
+    ]
+  },
+  {
+    "name": "Batch Operations",
+    "description": "Test batch processing capabilities",
+    "calls": [
+      {
+        "function": "registerUser",
+        "args": ["Bob", 2000],
+        "description": "Register user Bob"
+      },
+      {
+        "function": "batchUpdateBalances",
+        "args": [
+          ["0x0000000000000000000000000000000000000000", "0x0000000000000000000000000000000000000001"],
+          [3000, 4000]
+        ],
+        "description": "Batch update balances for multiple users"
+      },
+      {
+        "function": "getTotalStats",
+        "args": [],
+        "description": "Check updated statistics"
+      }
+    ]
+  },
+  {
+    "name": "Expensive Operations",
+    "description": "Test gas-intensive operations",
+    "calls": [
+      {
+        "function": "expensiveLoop",
+        "args": [50],
+        "description": "Run expensive loop with 50 iterations"
+      },
+      {
+        "function": "getTotalStats",
+        "args": [],
+        "description": "Check state after expensive operation"
+      }
+    ]
+  }
+]

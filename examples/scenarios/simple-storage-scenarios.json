@@ -1,0 +1,75 @@
+[
+  {
+    "name": "Basic Operations",
+    "description": "Test basic set and get operations",
+    "calls": [
+      {
+        "function": "set",
+        "args": [100],
+        "description": "Set initial value to 100"
+      },
+      {
+        "function": "get",
+        "args": [],
+        "description": "Retrieve the stored value"
+      },
+      {
+        "function": "set",
+        "args": [200],
+        "description": "Update value to 200"
+      },
+      {
+        "function": "get",
+        "args": [],
+        "description": "Verify the updated value"
+      }
+    ]
+  },
+  {
+    "name": "Multiple Updates",
+    "description": "Test multiple consecutive updates",
+    "calls": [
+      {
+        "function": "set",
+        "args": [300],
+        "description": "Set to 300"
+      },
+      {
+        "function": "set",
+        "args": [400],
+        "description": "Set to 400"
+      },
+      {
+        "function": "set",
+        "args": [500],
+        "description": "Set to 500"
+      },
+      {
+        "function": "get",
+        "args": [],
+        "description": "Final value should be 500"
+      }
+    ]
+  },
+  {
+    "name": "Balance Operations",
+    "description": "Test balance-related functions",
+    "calls": [
+      {
+        "function": "setBalance",
+        "args": [1000],
+        "description": "Set balance to 1000"
+      },
+      {
+        "function": "getBalance",
+        "args": ["0x0000000000000000000000000000000000000000"],
+        "description": "Get balance for zero address"
+      },
+      {
+        "function": "setBalance",
+        "args": [2000],
+        "description": "Update balance to 2000"
+      }
+    ]
+  }
+]

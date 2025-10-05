@@ -1,0 +1,174 @@
+{
+  "contractName": "TokenContract",
+  "description": "Scenarios for testing TokenContract gas usage patterns",
+  "scenarios": [
+    {
+      "name": "Basic Token Operations",
+      "description": "Test basic token transfer and approval operations",
+      "setup": {
+        "constructorArgs": ["TestToken", "TTK", 18, 1000000]
+      },
+      "operations": [
+        {
+          "function": "transfer",
+          "args": ["0x1234567890123456789012345678901234567890", 1000],
+          "description": "Transfer 1000 tokens"
+        },
+        {
+          "function": "approve",
+          "args": ["0x1234567890123456789012345678901234567890", 500],
+          "description": "Approve 500 tokens"
+        },
+        {
+          "function": "balanceOf",
+          "args": ["0x1234567890123456789012345678901234567890"],
+          "description": "Check balance"
+        }
+      ]
+    },
+    {
+      "name": "Batch Transfer Operations",
+      "description": "Test batch transfer functionality",
+      "setup": {
+        "constructorArgs": ["TestToken", "TTK", 18, 1000000]
+      },
+      "operations": [
+        {
+          "function": "batchTransfer",
+          "args": [
+            ["0x1234567890123456789012345678901234567890", "0x2345678901234567890123456789012345678901"],
+            [1000, 2000]
+          ],
+          "description": "Batch transfer to multiple addresses"
+        },
+        {
+          "function": "balanceOf",
+          "args": ["0x1234567890123456789012345678901234567890"],
+          "description": "Check first recipient balance"
+        },
+        {
+          "function": "balanceOf",
+          "args": ["0x2345678901234567890123456789012345678901"],
+          "description": "Check second recipient balance"
+        }
+      ]
+    },
+    {
+      "name": "Mint and Burn Operations",
+      "description": "Test token minting and burning",
+      "setup": {
+        "constructorArgs": ["TestToken", "TTK", 18, 1000000]
+      },
+      "operations": [
+        {
+          "function": "mint",
+          "args": ["0x1234567890123456789012345678901234567890", 5000],
+          "description": "Mint 5000 new tokens"
+        },
+        {
+          "function": "totalSupply",
+          "args": [],
+          "description": "Check total supply after mint"
+        },
+        {
+          "function": "burn",
+          "args": [1000],
+          "description": "Burn 1000 tokens"
+        },
+        {
+          "function": "totalSupply",
+          "args": [],
+          "description": "Check total supply after burn"
+        }
+      ]
+    },
+    {
+      "name": "Pause and Unpause Operations",
+      "description": "Test contract pause functionality",
+      "setup": {
+        "constructorArgs": ["TestToken", "TTK", 18, 1000000]
+      },
+      "operations": [
+        {
+          "function": "pause",
+          "args": [],
+          "description": "Pause the contract"
+        },
+        {
+          "function": "paused",
+          "args": [],
+          "description": "Check pause status"
+        },
+        {
+          "function": "unpause",
+          "args": [],
+          "description": "Unpause the contract"
+        },
+        {
+          "function": "paused",
+          "args": [],
+          "description": "Check pause status after unpause"
+        }
+      ]
+    },
+    {
+      "name": "Ownership Transfer",
+      "description": "Test ownership transfer functionality",
+      "setup": {
+        "constructorArgs": ["TestToken", "TTK", 18, 1000000]
+      },
+      "operations": [
+        {
+          "function": "owner",
+          "args": [],
+          "description": "Check current owner"
+        },
+        {
+          "function": "transferOwnership",
+          "args": ["0x1234567890123456789012345678901234567890"],
+          "description": "Transfer ownership"
+        },
+        {
+          "function": "owner",
+          "args": [],
+          "description": "Check new owner"
+        }
+      ]
+    },
+    {
+      "name": "Complex Token Operations",
+      "description": "Test complex token operations with multiple users",
+      "setup": {
+        "constructorArgs": ["TestToken", "TTK", 18, 1000000]
+      },
+      "operations": [
+        {
+          "function": "transfer",
+          "args": ["0x1234567890123456789012345678901234567890", 10000],
+          "description": "Transfer to user 1"
+        },
+        {
+          "function": "transfer",
+          "args": ["0x2345678901234567890123456789012345678901", 20000],
+          "description": "Transfer to user 2"
+        },
+        {
+          "function": "approve",
+          "args": ["0x1234567890123456789012345678901234567890", 5000],
+          "description": "Approve user 1 to spend tokens"
+        },
+        {
+          "function": "transferFrom",
+          "args": ["0x1234567890123456789012345678901234567890", "0x3456789012345678901234567890123456789012", 3000],
+          "description": "Transfer from user 1 to user 3"
+        },
+        {
+          "function": "getContractInfo",
+          "args": [],
+          "description": "Get contract information"
+        }
+      ]
+    }
+  ]
+}
+

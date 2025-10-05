@@ -1,0 +1,226 @@
+{
+  "contractName": "DeFiContract",
+  "description": "Scenarios for testing DeFiContract gas usage patterns",
+  "scenarios": [
+    {
+      "name": "Pool Creation and Basic Staking",
+      "description": "Test pool creation and basic staking operations",
+      "setup": {
+        "constructorArgs": ["0x1234567890123456789012345678901234567890"]
+      },
+      "operations": [
+        {
+          "function": "createPool",
+          "args": [100],
+          "description": "Create a new staking pool"
+        },
+        {
+          "function": "stake",
+          "args": [0, 5000],
+          "description": "Stake 5000 tokens in pool 0"
+        },
+        {
+          "function": "getUserInfo",
+          "args": ["0x1234567890123456789012345678901234567890"],
+          "description": "Get user staking information"
+        },
+        {
+          "function": "getPoolInfo",
+          "args": [0],
+          "description": "Get pool information"
+        }
+      ]
+    },
+    {
+      "name": "Multiple Pool Operations",
+      "description": "Test operations across multiple pools",
+      "setup": {
+        "constructorArgs": ["0x1234567890123456789012345678901234567890"]
+      },
+      "operations": [
+        {
+          "function": "createPool",
+          "args": [150],
+          "description": "Create first pool"
+        },
+        {
+          "function": "createPool",
+          "args": [200],
+          "description": "Create second pool"
+        },
+        {
+          "function": "stake",
+          "args": [0, 3000],
+          "description": "Stake in first pool"
+        },
+        {
+          "function": "stake",
+          "args": [1, 4000],
+          "description": "Stake in second pool"
+        },
+        {
+          "function": "batchStake",
+          "args": [[0, 1], [1000, 2000]],
+          "description": "Batch stake in both pools"
+        }
+      ]
+    },
+    {
+      "name": "Reward Calculation and Claiming",
+      "description": "Test reward calculation and claiming",
+      "setup": {
+        "constructorArgs": ["0x1234567890123456789012345678901234567890"]
+      },
+      "operations": [
+        {
+          "function": "createPool",
+          "args": [100],
+          "description": "Create staking pool"
+        },
+        {
+          "function": "stake",
+          "args": [0, 10000],
+          "description": "Stake tokens"
+        },
+        {
+          "function": "calculatePendingReward",
+          "args": ["0x1234567890123456789012345678901234567890", 0],
+          "description": "Calculate pending rewards"
+        },
+        {
+          "function": "claimReward",
+          "args": [0],
+          "description": "Claim pending rewards"
+        },
+        {
+          "function": "getUserInfo",
+          "args": ["0x1234567890123456789012345678901234567890"],
+          "description": "Check user info after claiming"
+        }
+      ]
+    },
+    {
+      "name": "Governance Operations",
+      "description": "Test governance proposal and voting",
+      "setup": {
+        "constructorArgs": ["0x1234567890123456789012345678901234567890"]
+      },
+      "operations": [
+        {
+          "function": "createPool",
+          "args": [100],
+          "description": "Create pool for governance"
+        },
+        {
+          "function": "stake",
+          "args": [0, 10000],
+          "description": "Stake tokens for voting power"
+        },
+        {
+          "function": "createProposal",
+          "args": ["Increase reward rate by 50%"],
+          "description": "Create governance proposal"
+        },
+        {
+          "function": "vote",
+          "args": [0, true],
+          "description": "Vote in favor of proposal"
+        },
+        {
+          "function": "getProposalInfo",
+          "args": [0],
+          "description": "Get proposal information"
+        }
+      ]
+    },
+    {
+      "name": "Unstaking and Emergency Operations",
+      "description": "Test unstaking and emergency functions",
+      "setup": {
+        "constructorArgs": ["0x1234567890123456789012345678901234567890"]
+      },
+      "operations": [
+        {
+          "function": "createPool",
+          "args": [100],
+          "description": "Create staking pool"
+        },
+        {
+          "function": "stake",
+          "args": [0, 8000],
+          "description": "Stake tokens"
+        },
+        {
+          "function": "unstake",
+          "args": [0, 3000],
+          "description": "Unstake partial amount"
+        },
+        {
+          "function": "getUserInfo",
+          "args": ["0x1234567890123456789012345678901234567890"],
+          "description": "Check user info after unstaking"
+        },
+        {
+          "function": "emergencyStop",
+          "args": [],
+          "description": "Emergency stop contract"
+        },
+        {
+          "function": "resume",
+          "args": [],
+          "description": "Resume contract operations"
+        }
+      ]
+    },
+    {
+      "name": "Complex DeFi Operations",
+      "description": "Test complex DeFi operations with multiple users and pools",
+      "setup": {
+        "constructorArgs": ["0x1234567890123456789012345678901234567890"]
+      },
+      "operations": [
+        {
+          "function": "createPool",
+          "args": [100],
+          "description": "Create first pool"
+        },
+        {
+          "function": "createPool",
+          "args": [150],
+          "description": "Create second pool"
+        },
+        {
+          "function": "createPool",
+          "args": [200],
+          "description": "Create third pool"
+        },
+        {
+          "function": "batchStake",
+          "args": [[0, 1, 2], [2000, 3000, 4000]],
+          "description": "Batch stake in all pools"
+        },
+        {
+          "function": "createProposal",
+          "args": ["Add new staking pool with 250 reward per block"],
+          "description": "Create governance proposal"
+        },
+        {
+          "function": "vote",
+          "args": [0, true],
+          "description": "Vote on proposal"
+        },
+        {
+          "function": "batchUnstake",
+          "args": [[0, 1], [1000, 1500]],
+          "description": "Batch unstake from first two pools"
+        },
+        {
+          "function": "calculatePendingReward",
+          "args": ["0x1234567890123456789012345678901234567890", 2],
+          "description": "Calculate rewards from third pool"
+        }
+      ]
+    }
+  ]
+}
+

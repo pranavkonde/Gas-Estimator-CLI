@@ -1,0 +1,47 @@
+{
+  "name": "rootstock-gas-estimator",
+  "version": "1.0.0",
+  "description": "CLI tool for estimating gas costs, running simulations, and optimizing Rootstock smart contracts",
+  "main": "src/index.js",
+  "bin": {
+    "rsk-gas": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "cli": "node src/cli.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint src tests",
+    "lint:fix": "eslint src tests --fix",
+    "build": "echo 'No build step required for Node.js'",
+    "dev": "nodemon --exec \"node src/cli.js --help\""
+  },
+  "keywords": [
+    "rootstock",
+    "gas",
+    "estimation",
+    "smart-contracts",
+    "blockchain",
+    "optimization",
+    "cli"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "commander": "^14.0.1",
+    "ethers": "^6.15.0",
+    "solc": "^0.8.30"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-network-helpers": "^3.0.0",
+    "eslint": "^9.36.0",
+    "hardhat": "^3.0.6",
+    "jest": "^30.2.0",
+    "nodemon": "^3.1.10"
+  }
+}
